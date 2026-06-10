@@ -1,6 +1,6 @@
 # embodied-world-model
 
-> 三仓 Physical Intelligence 生态中的**共享枢纽**:跨**驾驶**([driving-vla-flow](../driving-vla-flow/))与**机器人操作**([robot-vla-flow](../robot-vla-flow/))两域的 **action-conditioned latent world model**——`(z_t, a_t) → z_{t+1}`。对外提供统一的闭环 simulator 接口、imagined rollout,并作为下游 policy 的**评价器 / DPO 偏好信号源**,同时托管三仓共享抽象 `embodied_flow_core`。
+> 三仓 Physical Intelligence 生态中的**共享枢纽**:跨**驾驶**(driving-vla-flow)与**机器人操作**(robot-vla-flow)两域的 **action-conditioned latent world model**——`(z_t, a_t) → z_{t+1}`。对外提供统一的闭环 simulator 接口、imagined rollout,并作为下游 policy 的**评价器 / DPO 偏好信号源**,同时托管三仓共享抽象 `embodied_flow_core`。
 
 **系统级主线**:生成式策略「提议」、**本仓 world model「把关」**——作为跨 driving 与 robot 的统一**评价器 / 偏好信号源**,把「生成 + 外部验证」闭环回流到两域策略优化;这正是三仓共享的主线,em-wm 是其中的验证器枢纽。
 
@@ -67,8 +67,8 @@ python scripts/generate_dpo_pairs_via_wm.py --domain robomimic \
 
 | repo | 角色 | 接入点 |
 |---|---|---|
-| [driving-vla-flow](../driving-vla-flow/) | 驾驶域 VLA 规划 | import 本仓 `embodied_flow_core`;`NavSimClosedLoopSimulator` 实现本仓 `ClosedLoopSimulator` Protocol;消费 WM 偏好对 |
-| [robot-vla-flow](../robot-vla-flow/) | 机器人操作域 VLA | Stage 7 把本仓 WM 包成 `WorldModelSim` 做 verifier / 一致性;消费 WM 偏好对 |
+| [driving-vla-flow](https://github.com/andrewxucoder/driving-vla-flow/tree/dev) | 驾驶域 VLA 规划 | import 本仓 `embodied_flow_core`;`NavSimClosedLoopSimulator` 实现本仓 `ClosedLoopSimulator` Protocol;消费 WM 偏好对 |
+| [robot-vla-flow](https://github.com/andrewxucoder/robot-vla-flow/tree/dev) | 机器人操作域 VLA | Stage 7 把本仓 WM 包成 `WorldModelSim` 做 verifier / 一致性;消费 WM 偏好对 |
 | **embodied-world-model**(本仓) | **共享枢纽** | 跨域 WM + 闭环 sim + 偏好信号源 + 托管共享 core |
 
 ```text
